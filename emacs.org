@@ -415,6 +415,11 @@ Execute ~M-x skk-get~ to download Jisyo files under ~${HOME}/.emacs.d/skk-get-ji
                 (concat dir-skk-get-jisyo "SKK-JISYO.lisp")
                 (concat dir-skk-get-jisyo "SKK-JISYO.mazegaki")
                 ))
+    ;; Add AquaSKK Jisyo if exist
+    ;; ~/Library/Application Support/AquaSKK/skk-jisyo.utf8
+    (let ((aquaskk-jisyo (expand-file-name "~/Library/Application Support/AquaSKK/skk-jisyo.utf8")))
+      (when (file-exists-p aquaskk-jisyo)
+          (add-to-list 'skk-extra-jisyo-file-list aquaskk-jisyo)))
     ;; History file
     )
 #+end_src
