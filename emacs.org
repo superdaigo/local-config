@@ -182,20 +182,14 @@ https://github.com/yuru7/HackGen
 #+begin_src elisp :tangle emacs/init.el
   (defun setup-fonts ()
     (let ((font-name "HackGen Console NF"))
-      ;; 全環境共通：デフォルト・固定幅フォントの設定
-      (set-face-attribute 'default nil :family font-name :height 140)
-      (set-face-attribute 'fixed-pitch nil :family font-name :height 140)
-      ;; GUI環境のみ：フォントセットの設定（非GUIではエラーになるためガード）
-      (when (display-graphic-p)
-        (let ((fontspec (font-spec :family font-name)))
-          (set-fontset-font t 'japanese-jisx0208 fontspec)
-          (set-fontset-font t 'katakana-jisx0201 fontspec)
-          (set-fontset-font t 'japanese-jisx0212 fontspec)
-          (dolist (w '((basemet . #x2000)
-                       (kana . #x3000)
-                       (cjk-misc . #x3000)
-                       (kanji . #x4e00)))
-            (set-fontset-font nil (car w) fontspec))))))
+      ;; 基本のフォントを設定
+      (set-face-attribute 'default nil
+                            :family font-name
+                            :height 127)
+      ;; 漢字（CJK統合漢字）と日本語文字のフォントを設定
+      (dolist (script '(han kana cjk-misc bopomofo))
+        (set-fontset-font t script (font-spec :family font-name)))
+      ))
 
   ;; デーモン起動時（非GUI）でのエラー回避 + GUIフレーム作成時に自動適用
   (add-hook 'after-make-frame-functions
@@ -203,39 +197,18 @@ https://github.com/yuru7/HackGen
               (with-selected-frame frame
                 (when (display-graphic-p)
                   (setup-fonts)))))
+
   ;; 初回からGUI環境の場合は即座に適用
   (when (display-graphic-p)
     (setup-fonts))
-
-  ;;----
-  ;; (when (display-graphic-p)
-  ;;   ;; (setq language-environment 'Japanese)
-  ;;
-  ;;   ;; HackGen Console NF
-  ;;   (add-to-list 'default-flame-alist '(font . "HackGen Console NF-14"))
-  ;;   ;; デフォルトフォント（半角英数）の設定
-  ;;   (set-face-attribute 'default nil :family "HackGen Console NF" :height 140)
-  ;;
-  ;;   (let ((fontspec (font-spec :family "HackGen Console NF")))
-  ;;     (set-fontset-font t 'japanese-jisx0208 fontspec)
-  ;;     (set-fontset-font t 'katakana-jisx0201 fontspec)
-  ;;     (set-fontset-font t 'japanese-jisx0212 fontspec))
-  ;;     ;; 日本語（漢字・ひらがな・カタカナ）のフォント設定
-  ;;   (let ((ws '((basement . #x2000)
-  ;;               (kana . #x3000)
-  ;;               (cjk-misc . #x3000)
-  ;;               (kanji . #x4e00))))
-  ;;     (dolist (w ws)
-  ;;       (set-fontset-font nil (car w) (font-spec :family "HackGen Console NF"))))
-  ;; 
-  ;;   ;; ;; Valign
-  ;;   ;; (use-package valign
-  ;;   ;;   :straight t
-  ;;   ;;   :ensure t
-  ;;   ;;   :config
-  ;;   ;;   (global-valign-mode 1))
-  ;;   )
 #+end_src
+
+** Fill GUI bottom for macOS
+
+#+begin_src elisp :tangle emacs/init.el
+  (setq frame-resize-pixelwise t)
+#+end_src
+
 
 ** Line number
 
