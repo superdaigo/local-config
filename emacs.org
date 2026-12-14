@@ -370,6 +370,7 @@ Execute ~M-x skk-get~ to download Jisyo files under ~${HOME}/.emacs.d/skk-get-ji
     (setq default-input-method "japanese-skk")
     ;; Dictionary files
     (setq skk-jisyo '("~/skk-jisyo.utf-8" . utf-8))
+    (setq skk-share-private-jisyo t)
     (setq dir-skk-get-jisyo (expand-file-name "~/.emacs.d/skk-get-jisyo/"))
     (setq skk-large-jisyo (concat dir-skk-get-jisyo "SKK-JISYO.L"))
     ;; Download SKK jisyo files if not exists
