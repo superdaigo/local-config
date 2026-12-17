@@ -78,9 +78,6 @@ https://github.com/radian-software/straight.el
     (load bootstrap-file nil 'nomessage))
 #+end_src
 
-#+RESULTS:
-: t
-
 ** straight-use-package
 
 https://github.com/jwiegley/use-package
@@ -173,6 +170,28 @@ It works in multiple environments.
   (global-set-key (kbd "M-m") 'kmacro-call-macro)  ;; call kmacro
 
 #+end_src
+
+** Remap CSI u code (ctrl + [) for Rex
+In the Rex terminal, emacs cannot handle "C-[" key properly, and then it inputs "1;5u" strings instead.
+#+begin_src elisp :tangle emacs/init.el
+  ;; Map CSI u code
+  (add-hook 'tty-setup-hook
+            (lambda ()
+              ;; "ctrl + [" → ESC
+              (define-key input-decode-map "\e[91;5u" "\e")))
+#+end_src
+
+
+*** What is the CSI u style
+
+#+begin_export ascii
+\e[   91   ;   5   u
+ │    │       │    └─ 終端文字（この形式のキー入力であることを示す）
+ │    │       └────── 修飾キー
+ │    └────────────── キーの文字コード（91 = "[" の Unicode 値）
+ └─────────────────── CSI（ESC [ ：制御シーケンスの開始）
+#+end_export
+
 
 ** GUI Config
 
